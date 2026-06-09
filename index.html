@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fadhil ERP – Business Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#2563EB;--accent-light:#EFF6FF;--accent-dark:#1D4ED8;
+  --green:#16A34A;--green-light:#F0FDF4;
+  --red:#DC2626;--red-light:#FEF2F2;
+  --orange:#EA580C;--orange-light:#FFF7ED;
+  --purple:#9333EA;--purple-light:#FDF4FF;
+  --text:#111827;--muted:#6B7280;--border:#E5E7EB;
+  --bg:#F9FAFB;--white:#fff;
+  --sidebar-w:220px;--topbar-h:56px;
+  --radius:10px;--shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06);
+}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.5;overflow-x:hidden}
+
+/* ── LANDING PAGE ── */
+#landing{min-height:100vh;display:flex;flex-direction:column}
+.lp-nav{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:60px}
+.lp-logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--text);text-decoration:none}
+.lp-logo-icon{width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:15px}
+.lp-nav-links{display:flex;gap:28px}
+.lp-nav-links a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;transition:color .15s}
+.lp-nav-links a:hover{color:var(--text)}
+.lp-nav-cta{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .15s;text-decoration:none}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--bg)}
+.btn-primary{background:var(--accent);color:white}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-sm{padding:6px 14px;font-size:13px}
+.btn-danger{background:var(--red);color:white}
+.btn-danger:hover{background:#B91C1C}
+.btn-success{background:var(--green);color:white}
+.btn-success:hover{background:#15803D}
+
+.lp-hero{max-width:700px;margin:0 auto;padding:72px 40px 0;text-align:center}
+.lp-eyebrow{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.lp-hero h1{font-size:46px;font-weight:800;line-height:1.15;margin-bottom:20px}
+.lp-hero p{font-size:17px;color:var(--muted);line-height:1.7;margin-bottom:32px}
+.lp-hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-lg{padding:12px 28px;font-size:15px}
+
+.lp-preview{max-width:900px;margin:56px auto 0;padding:0 40px}
+.lp-preview-card{background:var(--white);border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 8px rgba(0,0,0,.06),0 24px 64px rgba(0,0,0,.1);overflow:hidden}
+.lp-preview-bar{background:var(--bg);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:8px}
+.lp-preview-dot{width:10px;height:10px;border-radius:50%}
+
+.lp-features{max-width:900px;margin:80px auto 0;padding:0 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.lp-feature-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.lp-feature-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.lp-feature-card h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.lp-feature-card p{font-size:13px;color:var(--muted);line-height:1.6}
+
+.lp-cta{max-width:900px;margin:64px auto 80px;padding:0 40px}
+.lp-cta-box{background:var(--accent);border-radius:16px;padding:52px;text-align:center}
+.lp-cta-box h2{font-size:28px;font-weight:800;color:white;margin-bottom:10px}
+.lp-cta-box p{font-size:15px;color:rgba(255,255,255,.8);margin-bottom:28px}
+.btn-white{background:white;color:var(--accent);font-weight:700}
+.btn-white:hover{background:#f0f4ff}
+
+/* ── AUTH MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal{background:var(--white);border-radius:16px;padding:36px;width:400px;max-width:90vw;box-shadow:0 24px 64px rgba(0,0,0,.2)}
+.modal h2{font-size:22px;font-weight:800;margin-bottom:6px}
+.modal p{color:var(--muted);font-size:14px;margin-bottom:24px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--text)}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;outline:none;background:var(--white);transition:border .15s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-error{color:var(--red);font-size:12px;margin-top:4px}
+.form-hint{color:var(--muted);font-size:12px;margin-top:28px;text-align:center}
+.form-hint a{color:var(--accent);cursor:pointer;font-weight:600}
+
+/* ── APP SHELL ── */
+#app{display:none;height:100vh;overflow:hidden;flex-direction:column}
+
+/* Topbar */
+.app-topbar{height:var(--topbar-h);background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:16px;flex-shrink:0;z-index:40}
+.app-logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--text);width:var(--sidebar-w);flex-shrink:0}
+.app-logo-icon{width:28px;height:28px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:13px}
+.app-search{flex:1;max-width:360px;position:relative}
+.app-search input{width:100%;padding:7px 12px 7px 34px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:var(--bg);outline:none}
+.app-search input:focus{border-color:var(--accent);background:white}
+.app-search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.app-topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.notif-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:white;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;color:var(--muted)}
+.notif-btn:hover{background:var(--bg)}
+.notif-badge{position:absolute;top:-3px;right:-3px;width:16px;height:16px;background:var(--red);border-radius:50%;color:white;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.user-btn{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:8px;border:1px solid var(--border);background:white;cursor:pointer;font-size:13px;font-weight:600}
+.user-btn:hover{background:var(--bg)}
+.user-avatar{width:28px;height:28px;background:var(--accent);border-radius:50%;color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* App body */
+.app-body{display:flex;flex:1;overflow:hidden}
+
+/* Sidebar */
+.app-sidebar{width:var(--sidebar-w);background:var(--white);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0}
+.sidebar-section{padding:16px 12px 8px}
+.sidebar-section-label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;padding:0 8px;margin-bottom:6px}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all .15s;text-decoration:none}
+.sidebar-item:hover{background:var(--bg);color:var(--text)}
+.sidebar-item.active{background:var(--accent-light);color:var(--accent);font-weight:600}
+.sidebar-item svg{flex-shrink:0;width:16px;height:16px}
+.sidebar-badge{margin-left:auto;background:var(--accent);color:white;font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px}
+.sidebar-badge.red{background:var(--red)}
+
+/* Content */
+.app-content{flex:1;overflow-y:auto;padding:24px}
+
+/* Page header */
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.page-header h1{font-size:20px;font-weight:800}
+.page-header p{font-size:13px;color:var(--muted);margin-top:2px}
+
+/* Cards */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.card-title{font-size:14px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+
+/* KPI grid */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kpi-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.kpi-label{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:4px}
+.kpi-value{font-size:22px;font-weight:800;margin-bottom:4px}
+.kpi-change{font-size:12px;font-weight:600}
+.kpi-change.up{color:var(--green)}
+.kpi-change.down{color:var(--red)}
+
+/* Grid layouts */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px}
+
+/* Table */
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{text-align:left;font-size:11px;font-weight:700;color:var(--muted);padding:8px 12px;border-bottom:2px solid var(--border);text-transform:uppercase;letter-spacing:.04em}
+.data-table td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:13px}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:#FAFAFA}
+.data-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Status badges */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-green{background:var(--green-light);color:var(--green)}
+.badge-red{background:var(--red-light);color:var(--red)}
+.badge-blue{background:var(--accent-light);color:var(--accent)}
+.badge-orange{background:var(--orange-light);color:var(--orange)}
+.badge-purple{background:var(--purple-light);color:var(--purple)}
+.badge-gray{background:#F3F4F6;color:var(--muted)}
+
+/* Chart canvas wrapper */
+.chart-wrap{position:relative;height:220px;width:100%}
+
+/* Panel / drawer */
+.panel-overlay{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:100;display:none}
+.panel-overlay.open{display:block}
+.panel{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:90vw;background:var(--white);box-shadow:-4px 0 24px rgba(0,0,0,.1);z-index:101;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s cubic-bezier(.4,0,.2,1)}
+.panel.open{transform:translateX(0)}
+.panel-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.panel-header h2{font-size:16px;font-weight:700}
+.panel-close{width:30px;height:30px;border-radius:6px;border:none;background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.panel-close:hover{background:var(--border)}
+.panel-body{flex:1;overflow-y:auto;padding:24px}
+.panel-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+
+/* Toast */
+.toast-container{position:fixed;bottom:20px;right:20px;z-index:999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--text);color:white;padding:12px 18px;border-radius:10px;font-size:13px;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,.2);display:flex;align-items:center;gap:10px;animation:slideIn .25s ease;max-width:320px}
+.toast.success{background:var(--green)}
+.toast.error{background:var(--red)}
+@keyframes slideIn{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* Activity feed */
+.activity-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:none}
+.activity-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.activity-text{font-size:13px;color:var(--text)}
+.activity-time{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* Inventory specific */
+.stock-bar-wrap{background:var(--bg);border-radius:4px;height:6px;margin-top:4px}
+.stock-bar{height:6px;border-radius:4px;transition:width .3s}
+
+/* Empty state */
+.empty-state{text-align:center;padding:48px 24px;color:var(--muted)}
+.empty-state svg{margin:0 auto 16px;display:block;opacity:.4}
+.empty-state h3{font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px}
+.empty-state p{font-size:13px}
+
+/* Responsive */
+@media(max-width:768px){
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .app-sidebar{display:none}
+  .lp-features{grid-template-columns:1fr}
+  .lp-nav-links{display:none}
+  .lp-hero h1{font-size:30px}
+}
+
+/* HR specific */
+.employee-card{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:8px;margin-bottom:10px}
+.emp-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:14px;flex-shrink:0}
+.emp-info{flex:1}
+.emp-name{font-weight:600;font-size:13px}
+.emp-role{font-size:12px;color:var(--muted)}
+.emp-salary{font-weight:700;font-size:13px;color:var(--green)}
+
+/* Projects */
+.project-row{padding:12px;border:1px solid var(--border);border-radius:8px;margin-bottom:10px}
+.project-name{font-weight:600;font-size:14px;margin-bottom:4px}
+.progress-bar-wrap{background:var(--bg);border-radius:4px;height:6px;margin-top:8px}
+.progress-bar{height:6px;border-radius:4px;background:var(--accent);transition:width .5s}
+
+/* Tabs */
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:20px}
+.tab{padding:10px 18px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab:hover:not(.active){color:var(--text)}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LANDING PAGE
+══════════════════════════════════════════ -->
+<div id="landing">
+  <nav class="lp-nav">
+    <a class="lp-logo" href="#">
+      <span class="lp-logo-icon">F</span>
+      Fadhil ERP
+    </a>
+    <div class="lp-nav-links">
+      <a href="#">Features</a>
+      <a href="#">Modules</a>
+      <a href="#">Pricing</a>
+      <a href="#">Docs</a>
+    </div>
+    <div class="lp-nav-cta">
+      <button class="btn btn-ghost" onclick="showModal('login')">Sign in</button>
+      <button class="btn btn-primary" onclick="showModal('signup')">Get started free</button>
+    </div>
+  </nav>
+
+  <section class="lp-hero">
+    <div class="lp-eyebrow">Open-source ERP</div>
+    <h1>What is <span style="color:var(--accent)">Fadhil ERP</span>?</h1>
+    <p>Fadhil ERP is business management software that helps companies stay on top of their operations — tracking inventory, managing finances, handling projects, and keeping customers happy. <strong>The central nervous system for your business.</strong></p>
+    <div class="lp-hero-btns">
+      <button class="btn btn-primary btn-lg" onclick="showModal('signup')">Get started free →</button>
+      <button class="btn btn-ghost btn-lg" onclick="showModal('login')">Sign in to dashboard</button>
+    </div>
+  </section>
+
+  <!-- Preview card -->
+  <div class="lp-preview">
+    <div class="lp-preview-card">
+      <div class="lp-preview-bar">
+        <div class="lp-preview-dot" style="background:#FF5F57"></div>
+        <div class="lp-preview-dot" style="background:#FFBD2E"></div>
+        <div class="lp-preview-dot" style="background:#28C840"></div>
+        <span style="font-size:12px;color:var(--muted);margin-left:8px">Fadhil ERP — Dashboard</span>
+      </div>
+      <div style="display:flex;background:var(--bg)">
+        <!-- mini sidebar -->
+        <div style="width:48px;background:white;border-right:1px solid var(--border);padding:12px 10px;display:flex;flex-direction:column;gap:12px;align-items:center">
+          <div style="width:28px;height:28px;background:var(--accent);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:11px">F</div>
+          <div style="width:24px;height:24px;background:var(--accent-light);border-radius:5px"></div>
+          <div style="width:24px;height:24px;background:var(--bg);border-radius:5px"></div>
+          <div style="width:24px;height:24px;background:var(--bg);border-radius:5px"></div>
+          <div style="width:24px;height:24px;background:var(--bg);border-radius:5px"></div>
+        </div>
+        <!-- mini content -->
+        <div style="flex:1;padding:16px">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px">
+            <div style="background:white;border:1px solid var(--border);border-radius:8px;padding:12px"><div style="font-size:9px;color:var(--muted);margin-bottom:4px">Total Revenue</div><div style="font-size:16px;font-weight:800">$248,500</div><div style="font-size:9px;color:var(--green);font-weight:600">↑ 12%</div></div>
+            <div style="background:white;border:1px solid var(--border);border-radius:8px;padding:12px"><div style="font-size:9px;color:var(--muted);margin-bottom:4px">Orders</div><div style="font-size:16px;font-weight:800">1,284</div><div style="font-size:9px;color:var(--green);font-weight:600">↑ 8%</div></div>
+            <div style="background:white;border:1px solid var(--border);border-radius:8px;padding:12px"><div style="font-size:9px;color:var(--muted);margin-bottom:4px">Employees</div><div style="font-size:16px;font-weight:800">47</div><div style="font-size:9px;color:var(--muted);font-weight:600">+2 this month</div></div>
+            <div style="background:white;border:1px solid var(--border);border-radius:8px;padding:12px"><div style="font-size:9px;color:var(--muted);margin-bottom:4px">Net Profit</div><div style="font-size:16px;font-weight:800;color:var(--green)">$91,200</div><div style="font-size:9px;color:var(--green);font-weight:600">↑ 15%</div></div>
+          </div>
+          <div style="background:white;border:1px solid var(--border);border-radius:8px;padding:12px">
+            <svg viewBox="0 0 600 80" width="100%" height="80">
+              <polyline points="0,70 120,55 240,35 360,45 480,15 600,8" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+              <polyline points="0,70 120,62 240,50 360,58 480,42 600,38" fill="none" stroke="#F43F5E" stroke-width="2" stroke-linejoin="round" opacity=".7"/>
+              <polyline points="0,70 120,68 240,62 360,64 480,58 600,54" fill="none" stroke="var(--green)" stroke-width="2" stroke-linejoin="round" opacity=".7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="lp-features">
+    <div class="lp-feature-card">
+      <div class="lp-feature-icon" style="background:#EFF6FF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+      <h3>Accounting & Finance</h3>
+      <p>Full P&L, balance sheets, invoicing, GST/VAT compliance, and real-time dashboards.</p>
+    </div>
+    <div class="lp-feature-card">
+      <div class="lp-feature-icon" style="background:#F0FDF4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <h3>Inventory Management</h3>
+      <p>Multi-warehouse stock tracking, reorder alerts, and serial number management.</p>
+    </div>
+    <div class="lp-feature-card">
+      <div class="lp-feature-icon" style="background:#FFF7ED"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+      <h3>HR & Payroll</h3>
+      <p>Employee records, payroll processing, leave management, and performance reviews.</p>
+    </div>
+    <div class="lp-feature-card">
+      <div class="lp-feature-icon" style="background:#FDF4FF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9333EA" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <h3>Projects & Tasks</h3>
+      <p>Plan projects, assign tasks, log time, and track billing all in one place.</p>
+    </div>
+    <div class="lp-feature-card">
+      <div class="lp-feature-icon" style="background:#FFF1F2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <h3>CRM</h3>
+      <p>Track leads, manage customers, log interactions, and close deals faster.</p>
+    </div>
+    <div class="lp-feature-card">
+      <div class="lp-feature-icon" style="background:#ECFDF5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+      <h3>Reports & Analytics</h3>
+      <p>Live charts, custom reports, and exportable data for every module.</p>
+    </div>
+  </div>
+
+  <div class="lp-cta">
+    <div class="lp-cta-box">
+      <h2>Start managing smarter today</h2>
+      <p>Set up your account in seconds. No credit card required.</p>
+      <button class="btn btn-white btn-lg" onclick="showModal('signup')">Create free account →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     AUTH MODALS
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" style="display:none" onclick="closeModal(event)">
+  <!-- Login -->
+  <div class="modal" id="modal-login" style="display:none">
+    <h2>Welcome back 👋</h2>
+    <p>Sign in to your Fadhil ERP account</p>
+    <div class="form-group"><label>Email</label><input type="email" id="login-email" placeholder="you@company.com" value="demo@fadhilerp.com"></div>
+    <div class="form-group"><label>Password</label><input type="password" id="login-pass" placeholder="••••••••" value="demo1234"></div>
+    <div id="login-error" class="form-error" style="display:none;margin-bottom:10px"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="doLogin()">Sign in</button>
+    <p class="form-hint">Don't have an account? <a onclick="showModal('signup')">Sign up</a></p>
+    <p class="form-hint" style="margin-top:8px;font-size:11px;color:var(--muted)">Demo: demo@fadhilerp.com / demo1234</p>
+  </div>
+  <!-- Signup -->
+  <div class="modal" id="modal-signup" style="display:none">
+    <h2>Create your account</h2>
+    <p>Get started with Fadhil ERP for free</p>
+    <div class="form-group"><label>Full Name</label><input type="text" id="signup-name" placeholder="Name Here"></div>
+    <div class="form-group"><label>Email</label><input type="email" id="signup-email" placeholder="you@company.com"></div>
+    <div class="form-group"><label>Company Name</label><input type="text" id="signup-company" placeholder="Example Corp"></div>
+    <div class="form-group"><label>Password</label><input type="password" id="signup-pass" placeholder="Min. 8 characters"></div>
+    <div id="signup-error" class="form-error" style="display:none;margin-bottom:10px"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="doSignup()">Create account</button>
+    <p class="form-hint">Already have an account? <a onclick="showModal('login')">Sign in</a></p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     APP SHELL
+══════════════════════════════════════════ -->
+<div id="app" style="display:none;flex-direction:column">
+
+  <!-- Topbar -->
+  <div class="app-topbar">
+    <div class="app-logo">
+      <span class="app-logo-icon">F</span>
+      Fadhil ERP
+    </div>
+    <div class="app-search">
+      <svg class="app-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search anything…" oninput="globalSearch(this.value)">
+    </div>
+    <div class="app-topbar-right">
+      <button class="notif-btn" onclick="showToast('You have 3 new notifications','info')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span class="notif-badge">3</span>
+      </button>
+      <div class="user-btn" onclick="logout()">
+        <div class="user-avatar" id="user-avatar">F</div>
+        <span id="user-display">Fadhil</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-body">
+    <!-- Sidebar -->
+    <div class="app-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Main</div>
+        <a class="sidebar-item active" onclick="showPage('dashboard')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Modules</div>
+        <a class="sidebar-item" onclick="showPage('accounting')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+          Accounting
+          <span class="sidebar-badge">3</span>
+        </a>
+        <a class="sidebar-item" onclick="showPage('inventory')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+          Inventory
+          <span class="sidebar-badge red">5</span>
+        </a>
+        <a class="sidebar-item" onclick="showPage('hr')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          HR & Payroll
+        </a>
+        <a class="sidebar-item" onclick="showPage('projects')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Projects
+        </a>
+        <a class="sidebar-item" onclick="showPage('crm')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          CRM
+        </a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">System</div>
+        <a class="sidebar-item" onclick="showPage('settings')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 19.07a10 10 0 010-14.14"/></svg>
+          Settings
+        </a>
+        <a class="sidebar-item" onclick="logout()" style="color:var(--red)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          Sign out
+        </a>
+      </div>
+    </div>
+
+    <!-- Page content -->
+    <div class="app-content" id="page-content"></div>
+  </div>
+</div>
+
+<!-- Panel overlay -->
+<div class="panel-overlay" id="panel-overlay" onclick="closePanel()"></div>
+<div class="panel" id="side-panel">
+  <div class="panel-header">
+    <h2 id="panel-title">Panel</h2>
+    <button class="panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <div class="panel-body" id="panel-body"></div>
+  <div class="panel-footer" id="panel-footer"></div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA STORE
+// ══════════════════════════════════════════
+const store = {
+  user: null,
+  users: [
+    {email:'demo@fadhilerp.com', password:'demo1234', name:'Fadhil', company:'Fadhil Corp', avatar:'F'}
+  ],
+
+  invoices: [
+    {id:'INV-001', client:'PT Maju Bersama', amount:12500000, date:'2025-05-01', due:'2025-06-01', status:'Paid'},
+    {id:'INV-002', client:'CV Teknologi Nusantara', amount:8750000, date:'2025-05-10', due:'2025-06-10', status:'Unpaid'},
+    {id:'INV-003', client:'UD Sumber Makmur', amount:4200000, date:'2025-05-15', due:'2025-06-15', status:'Overdue'},
+    {id:'INV-004', client:'PT Cahaya Digital', amount:21000000, date:'2025-05-20', due:'2025-06-20', status:'Paid'},
+    {id:'INV-005', client:'Toko Abadi Jaya', amount:3100000, date:'2025-05-28', due:'2025-06-28', status:'Draft'},
+  ],
+
+  expenses: [
+    {id:'EXP-001', category:'Office Supplies', amount:450000, date:'2025-05-03', note:'Stationery & paper', status:'Approved'},
+    {id:'EXP-002', category:'Travel', amount:1200000, date:'2025-05-08', note:'Client visit Jakarta', status:'Approved'},
+    {id:'EXP-003', category:'Software', amount:2000000, date:'2025-05-12', note:'Cloud hosting Q2', status:'Pending'},
+    {id:'EXP-004', category:'Marketing', amount:5000000, date:'2025-05-18', note:'Social media ads', status:'Approved'},
+  ],
+
+  products: [
+    {id:'PRD-001', name:'Laptop Dell XPS 15', sku:'LP-XPS-15', category:'Electronics', price:18500000, stock:12, min:5},
+    {id:'PRD-002', name:'Wireless Mouse Logitech', sku:'ACC-WM-01', category:'Accessories', price:450000, stock:2, min:10},
+    {id:'PRD-003', name:'Office Chair Ergo Pro', sku:'FRN-CH-EP', category:'Furniture', price:3200000, stock:8, min:3},
+    {id:'PRD-004', name:'Standing Desk 140cm', sku:'FRN-SD-01', category:'Furniture', price:4800000, stock:0, min:2},
+    {id:'PRD-005', name:'USB-C Hub 7-in-1', sku:'ACC-HUB-07', category:'Accessories', price:380000, stock:35, min:10},
+    {id:'PRD-006', name:'Monitor LG 27" 4K', sku:'MON-LG-27', category:'Electronics', price:8200000, stock:6, min:4},
+  ],
+
+  employees: [
+    {id:'EMP-001', name:'Fadhil', role:'CEO', dept:'Management', salary:25000000, status:'Active', color:'#2563EB'},
+    {id:'EMP-002', name:'Ryuk Rahayu', role:'Finance Manager', dept:'Finance', salary:15000000, status:'Active', color:'#9333EA'},
+    {id:'EMP-003', name:'Santoso', role:'Lead Developer', dept:'Technology', salary:18000000, status:'Active', color:'#16A34A'},
+    {id:'EMP-004', name:'Dewi Lestari', role:'HR Specialist', dept:'HR', salary:12000000, status:'Active', color:'#EA580C'},
+    {id:'EMP-005', name:'Rizky Pratama', role:'Sales Manager', dept:'Sales', salary:14000000, status:'On Leave', color:'#F43F5E'},
+    {id:'EMP-006', name:'Hemsworth', role:'Marketing', dept:'Marketing', salary:11000000, status:'Active', color:'#0891B2'},
+  ],
+
+  projects: [
+    {id:'PRJ-001', name:'E-Commerce Platform Redesign', client:'PT Cahaya Digital', budget:50000000, spent:32000000, progress:64, status:'Active', due:'2025-08-01'},
+    {id:'PRJ-002', name:'ERP Integration Phase 2', client:'CV Teknologi Nusantara', budget:35000000, spent:12000000, progress:34, status:'Active', due:'2025-09-15'},
+    {id:'PRJ-003', name:'Mobile App Development', client:'UD Sumber Makmur', budget:28000000, spent:28000000, progress:100, status:'Completed', due:'2025-04-30'},
+    {id:'PRJ-004', name:'IT Infrastructure Audit', client:'PT Maju Bersama', budget:15000000, spent:3000000, progress:20, status:'On Hold', due:'2025-07-01'},
+  ],
+
+  customers: [
+    {id:'CRM-001', name:'PT Cahaya Digital', contact:'Budi Wijaya', email:'budi@cahaya.co.id', value:85000000, stage:'Customer', last:'2025-05-20'},
+    {id:'CRM-002', name:'CV Teknologi Nusantara', contact:'Rina Susanti', email:'rina@teknusa.id', value:42000000, stage:'Active Lead', last:'2025-05-28'},
+    {id:'CRM-003', name:'UD Sumber Makmur', contact:'Hendra Gunawan', email:'hendra@sumbermakmur.com', value:18000000, stage:'Customer', last:'2025-05-15'},
+    {id:'CRM-004', name:'Startup XYZ', contact:'Kevin Pratama', email:'kevin@startupxyz.id', value:0, stage:'New Lead', last:'2025-06-01'},
+    {id:'CRM-005', name:'Toko Modern Jaya', contact:'Wati Sari', email:'wati@modernJaya.id', value:9500000, stage:'Proposal', last:'2025-05-29'},
+  ],
+};
+
+// ══════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════
+const fmt = n => 'Rp ' + Number(n).toLocaleString('id-ID');
+const fmtShort = n => n >= 1e9 ? 'Rp '+(n/1e9).toFixed(1)+'B' : n >= 1e6 ? 'Rp '+(n/1e6).toFixed(1)+'M' : 'Rp '+(n/1e3).toFixed(0)+'K';
+
+function showToast(msg, type='success') {
+  const tc = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>${msg}`;
+  tc.appendChild(t);
+  setTimeout(() => t.style.opacity='0', 2800);
+  setTimeout(() => t.remove(), 3100);
+}
+
+function openPanel(title, bodyHtml, footerHtml='') {
+  document.getElementById('panel-title').textContent = title;
+  document.getElementById('panel-body').innerHTML = bodyHtml;
+  document.getElementById('panel-footer').innerHTML = footerHtml;
+  document.getElementById('panel-overlay').classList.add('open');
+  document.getElementById('side-panel').classList.add('open');
+}
+
+function closePanel() {
+  document.getElementById('panel-overlay').classList.remove('open');
+  document.getElementById('side-panel').classList.remove('open');
+}
+
+// ══════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════
+function showModal(type) {
+  document.getElementById('modal-overlay').style.display = 'flex';
+  document.getElementById('modal-login').style.display = type === 'login' ? 'block' : 'none';
+  document.getElementById('modal-signup').style.display = type === 'signup' ? 'block' : 'none';
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').style.display = 'none';
+  }
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const u = store.users.find(x => x.email === email && x.password === pass);
+  if (!u) {
+    document.getElementById('login-error').textContent = 'Invalid email or password.';
+    document.getElementById('login-error').style.display = 'block';
+    return;
+  }
+  store.user = u;
+  document.getElementById('modal-overlay').style.display = 'none';
+  launchApp();
+}
+
+function doSignup() {
+  const name = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const company = document.getElementById('signup-company').value.trim();
+  const pass = document.getElementById('signup-pass').value;
+  const err = document.getElementById('signup-error');
+  if (!name || !email || !company || !pass) { err.textContent='All fields required.'; err.style.display='block'; return; }
+  if (pass.length < 8) { err.textContent='Password must be at least 8 characters.'; err.style.display='block'; return; }
+  if (store.users.find(x => x.email === email)) { err.textContent='Email already registered.'; err.style.display='block'; return; }
+  const u = {email, password:pass, name, company, avatar:name[0].toUpperCase()};
+  store.users.push(u);
+  store.user = u;
+  document.getElementById('modal-overlay').style.display = 'none';
+  launchApp();
+}
+
+function launchApp() {
+  document.getElementById('landing').style.display = 'none';
+  const app = document.getElementById('app');
+  app.style.display = 'flex';
+  document.getElementById('user-display').textContent = store.user.name.split(' ')[0];
+  document.getElementById('user-avatar').textContent = store.user.avatar || store.user.name[0].toUpperCase();
+  showPage('dashboard');
+  showToast(`Welcome back, ${store.user.name.split(' ')[0]}! 👋`);
+}
+
+function logout() {
+  store.user = null;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('landing').style.display = 'flex';
+  showToast('Signed out successfully.','info');
+}
+
+// ══════════════════════════════════════════
+// ROUTING
+// ══════════════════════════════════════════
+function showPage(page) {
+  document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+  const pages = {dashboard,accounting,inventory,hr,projects,crm,settings};
+  const fn = pages[page];
+  if (fn) {
+    document.getElementById('page-content').innerHTML = fn();
+    document.getElementById('page-content').scrollTop = 0;
+    // Find matching sidebar item
+    document.querySelectorAll('.sidebar-item').forEach(el => {
+      if (el.getAttribute('onclick') && el.getAttribute('onclick').includes(`'${page}'`)) el.classList.add('active');
+    });
+    afterRender(page);
+  }
+}
+
+function afterRender(page) {
+  if (page === 'dashboard') renderDashboardChart();
+  if (page === 'accounting') renderAccountingChart();
+}
+
+// ══════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════
+function dashboard() {
+  const totalRevenue = store.invoices.filter(i=>i.status==='Paid').reduce((a,b)=>a+b.amount,0);
+  const totalExpenses = store.expenses.filter(e=>e.status==='Approved').reduce((a,b)=>a+b.amount,0);
+  const netProfit = totalRevenue - totalExpenses;
+  const lowStock = store.products.filter(p=>p.stock <= p.min).length;
+
+  return `
+  <div class="page-header">
+    <div><h1>Dashboard</h1><p>Welcome back, ${store.user.name.split(' ')[0]}. Here's your business overview.</p></div>
+    <button class="btn btn-primary btn-sm" onclick="showToast('Report exported successfully!')">↓ Export Report</button>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Revenue</div>
+      <div class="kpi-value" style="color:var(--accent)">${fmtShort(totalRevenue)}</div>
+      <div class="kpi-change up">↑ 12.4% vs last month</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Expenses</div>
+      <div class="kpi-value">${fmtShort(totalExpenses)}</div>
+      <div class="kpi-change down">↑ 4.1% vs last month</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Net Profit</div>
+      <div class="kpi-value" style="color:var(--green)">${fmtShort(netProfit)}</div>
+      <div class="kpi-change up">↑ 18.2% vs last month</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Low Stock Alerts</div>
+      <div class="kpi-value" style="color:${lowStock>0?'var(--red)':'var(--green)'}">${lowStock}</div>
+      <div class="kpi-change ${lowStock>0?'down':'up'}">${lowStock>0?'Items need restocking':'Stock levels OK'}</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card" style="grid-column:1/-1">
+      <div class="card-title">Revenue vs Expenses (6 months)
+        <span style="font-size:12px;color:var(--muted);font-weight:400">May 2024 – Jun 2025</span>
+      </div>
+      <div class="chart-wrap"><canvas id="dash-chart"></canvas></div>
+      <div style="display:flex;gap:20px;margin-top:10px">
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)"><div style="width:12px;height:3px;background:var(--accent);border-radius:2px"></div>Revenue</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)"><div style="width:12px;height:3px;background:#F43F5E;border-radius:2px"></div>Expenses</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)"><div style="width:12px;height:3px;background:var(--green);border-radius:2px"></div>Net Profit</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Recent Invoices
+        <button class="btn btn-ghost btn-sm" onclick="showPage('accounting')">View all</button>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Invoice</th><th>Client</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          ${store.invoices.slice(0,4).map(inv=>`
+          <tr>
+            <td style="font-weight:600">${inv.id}</td>
+            <td style="color:var(--muted);font-size:12px">${inv.client.split(' ')[0]}…</td>
+            <td class="num">${fmtShort(inv.amount)}</td>
+            <td><span class="badge ${inv.status==='Paid'?'badge-green':inv.status==='Overdue'?'badge-red':inv.status==='Draft'?'badge-gray':'badge-orange'}">${inv.status}</span></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Active Projects
+        <button class="btn btn-ghost btn-sm" onclick="showPage('projects')">View all</button>
+      </div>
+      ${store.projects.filter(p=>p.status==='Active').map(p=>`
+      <div class="project-row" style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="project-name" style="font-size:13px">${p.name}</div>
+          <span class="badge badge-blue">${p.progress}%</span>
+        </div>
+        <div style="font-size:11px;color:var(--muted)">${p.client} · Due ${p.due}</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:${p.progress}%"></div></div>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Recent Activity</div>
+    <div class="activity-item">
+      <div class="activity-dot" style="background:var(--green)"></div>
+      <div><div class="activity-text">Invoice INV-004 marked as <strong>Paid</strong></div><div class="activity-time">2 hours ago · by ${store.user.name}</div></div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-dot" style="background:var(--accent)"></div>
+      <div><div class="activity-text">New project <strong>E-Commerce Platform Redesign</strong> updated</div><div class="activity-time">4 hours ago · by Ahmad Fadhil</div></div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-dot" style="background:var(--red)"></div>
+      <div><div class="activity-text">⚠ Stock alert: <strong>Wireless Mouse Logitech</strong> below minimum (2 units)</div><div class="activity-time">1 day ago · System</div></div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-dot" style="background:var(--orange)"></div>
+      <div><div class="activity-text">New employee <strong>Nurul Hidayah</strong> onboarded to Marketing</div><div class="activity-time">2 days ago · HR Team</div></div>
+    </div>
+  </div>`;
+}
+
+function renderDashboardChart() {
+  const canvas = document.getElementById('dash-chart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.parentElement.offsetWidth; const H = 220;
+  canvas.width = W; canvas.height = H;
+  const labels = ['Jan','Feb','Mar','Apr','May','Jun'];
+  const rev =    [18000000,22000000,19000000,28000000,24500000,30000000];
+  const exp =    [8500000, 9200000, 7800000, 10000000,9650000, 11000000];
+  const profit = rev.map((r,i)=>r-exp[i]);
+
+  const maxV = Math.max(...rev) * 1.15;
+  const pad = {l:50,r:20,t:10,b:30};
+  const cW = W-pad.l-pad.r, cH = H-pad.t-pad.b;
+
+  const px = i => pad.l + (i/(labels.length-1))*cW;
+  const py = v => pad.t + cH - (v/maxV)*cH;
+
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle = '#F3F4F6'; ctx.lineWidth = 1;
+  for (let i=0;i<=4;i++) {
+    const y = pad.t + (i/4)*cH;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(W-pad.r,y); ctx.stroke();
+    ctx.fillStyle='#9CA3AF'; ctx.font='10px Inter'; ctx.textAlign='right';
+    ctx.fillText(fmtShort(maxV*(1-i/4)), pad.l-6, y+4);
+  }
+
+  const drawLine = (data, color, fill) => {
+    ctx.beginPath();
+    data.forEach((v,i) => i===0 ? ctx.moveTo(px(i),py(v)) : ctx.lineTo(px(i),py(v)));
+    ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.lineJoin='round'; ctx.stroke();
+    if (fill) {
+      ctx.lineTo(px(data.length-1), H-pad.b); ctx.lineTo(px(0), H-pad.b); ctx.closePath();
+      ctx.fillStyle = fill; ctx.fill();
+    }
+    data.forEach((v,i) => {
+      ctx.beginPath(); ctx.arc(px(i),py(v),3,0,Math.PI*2);
+      ctx.fillStyle=color; ctx.fill();
+    });
+  };
+
+  drawLine(rev, '#2563EB', 'rgba(37,99,235,0.07)');
+  drawLine(exp, '#F43F5E', null);
+  drawLine(profit, '#16A34A', null);
+
+  ctx.fillStyle='#6B7280'; ctx.font='11px Inter'; ctx.textAlign='center';
+  labels.forEach((l,i) => ctx.fillText(l, px(i), H-5));
+}
+
+// ══════════════════════════════════════════
+// ACCOUNTING
+// ══════════════════════════════════════════
+function accounting() {
+  const paid = store.invoices.filter(i=>i.status==='Paid').reduce((a,b)=>a+b.amount,0);
+  const unpaid = store.invoices.filter(i=>i.status==='Unpaid'||i.status==='Overdue').reduce((a,b)=>a+b.amount,0);
+
+  return `
+  <div class="page-header">
+    <div><h1>Accounting</h1><p>Invoices, expenses, and financial overview.</p></div>
+    <button class="btn btn-primary btn-sm" onclick="openNewInvoice()">+ New Invoice</button>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Invoiced</div>
+      <div class="kpi-value">${fmtShort(store.invoices.reduce((a,b)=>a+b.amount,0))}</div>
+      <div class="kpi-change up">5 invoices this period</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Collected (Paid)</div>
+      <div class="kpi-value" style="color:var(--green)">${fmtShort(paid)}</div>
+      <div class="kpi-change up">↑ 2 invoices paid</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Outstanding</div>
+      <div class="kpi-value" style="color:var(--orange)">${fmtShort(unpaid)}</div>
+      <div class="kpi-change down">↓ 3 invoices pending</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Expenses</div>
+      <div class="kpi-value" style="color:var(--red)">${fmtShort(store.expenses.reduce((a,b)=>a+b.amount,0))}</div>
+      <div class="kpi-change down">4 expense entries</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">Profit & Loss Chart
+      <span style="font-size:12px;color:var(--muted);font-weight:400">Quarterly view</span>
+    </div>
+    <div class="chart-wrap" style="height:180px"><canvas id="acc-chart"></canvas></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" id="tab-inv" onclick="switchTab('inv')">Invoices</div>
+    <div class="tab" id="tab-exp" onclick="switchTab('exp')">Expenses</div>
+  </div>
+
+  <div id="tab-content-inv">
+    <table class="data-table">
+      <thead><tr><th>#</th><th>Client</th><th>Amount</th><th>Issue Date</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="invoice-tbody">
+        ${store.invoices.map(inv=>`
+        <tr>
+          <td style="font-weight:600;color:var(--accent)">${inv.id}</td>
+          <td>${inv.client}</td>
+          <td class="num">${fmt(inv.amount)}</td>
+          <td>${inv.date}</td>
+          <td>${inv.due}</td>
+          <td><span class="badge ${inv.status==='Paid'?'badge-green':inv.status==='Overdue'?'badge-red':inv.status==='Draft'?'badge-gray':'badge-orange'}">${inv.status}</span></td>
+          <td>
+            ${inv.status!=='Paid'?`<button class="btn btn-success btn-sm" style="font-size:11px;padding:3px 10px" onclick="markPaid('${inv.id}')">Mark Paid</button>`:'<span style="color:var(--muted);font-size:12px">✓ Settled</span>'}
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+
+  <div id="tab-content-exp" style="display:none">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+      <button class="btn btn-primary btn-sm" onclick="openNewExpense()">+ Add Expense</button>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>#</th><th>Category</th><th>Amount</th><th>Date</th><th>Note</th><th>Status</th></tr></thead>
+      <tbody>
+        ${store.expenses.map(exp=>`
+        <tr>
+          <td style="font-weight:600;color:var(--accent)">${exp.id}</td>
+          <td>${exp.category}</td>
+          <td class="num">${fmt(exp.amount)}</td>
+          <td>${exp.date}</td>
+          <td style="color:var(--muted);font-size:12px">${exp.note}</td>
+          <td><span class="badge ${exp.status==='Approved'?'badge-green':'badge-orange'}">${exp.status}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function renderAccountingChart() {
+  const canvas = document.getElementById('acc-chart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.parentElement.offsetWidth; const H = 180;
+  canvas.width = W; canvas.height = H;
+  const labels = ['Q1 2024','Q2 2024','Q3 2024','Q4 2024','Q1 2025','Q2 2025'];
+  const rev = [38000000,42000000,39000000,55000000,48000000,49500000];
+  const exp = [15000000,18000000,14000000,21000000,19000000,20000000];
+  const maxV = Math.max(...rev)*1.15;
+  const pad={l:55,r:20,t:10,b:28};
+  const cW=W-pad.l-pad.r, cH=H-pad.t-pad.b;
+  const px=i=>pad.l+(i/(labels.length-1))*cW;
+  const py=v=>pad.t+cH-(v/maxV)*cH;
+
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#F3F4F6'; ctx.lineWidth=1;
+  for(let i=0;i<=3;i++){const y=pad.t+(i/3)*cH;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();ctx.fillStyle='#9CA3AF';ctx.font='10px Inter';ctx.textAlign='right';ctx.fillText(fmtShort(maxV*(1-i/3)),pad.l-4,y+4);}
+
+  const drawLine=(data,color,fill)=>{
+    ctx.beginPath();data.forEach((v,i)=>i===0?ctx.moveTo(px(i),py(v)):ctx.lineTo(px(i),py(v)));
+    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();
+    if(fill){ctx.lineTo(px(data.length-1),H-pad.b);ctx.lineTo(px(0),H-pad.b);ctx.closePath();ctx.fillStyle=fill;ctx.fill();}
+    data.forEach((v,i)=>{ctx.beginPath();ctx.arc(px(i),py(v),3,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();});
+  };
+  drawLine(rev,'#2563EB','rgba(37,99,235,0.08)');
+  drawLine(exp,'#F43F5E',null);
+  ctx.fillStyle='#6B7280';ctx.font='10px Inter';ctx.textAlign='center';
+  labels.forEach((l,i)=>ctx.fillText(l,px(i),H-4));
+}
+
+function switchTab(tab) {
+  document.getElementById('tab-inv').classList.toggle('active', tab==='inv');
+  document.getElementById('tab-exp').classList.toggle('active', tab==='exp');
+  document.getElementById('tab-content-inv').style.display = tab==='inv'?'':'none';
+  document.getElementById('tab-content-exp').style.display = tab==='exp'?'':'none';
+}
+
+function markPaid(id) {
+  const inv = store.invoices.find(i=>i.id===id);
+  if (inv) { inv.status='Paid'; showPage('accounting'); showToast(`${id} marked as Paid!`); }
+}
+
+function openNewInvoice() {
+  openPanel('New Invoice', `
+    <div class="form-group"><label>Client Name</label><input type="text" id="ni-client" placeholder="PT Example Corp"></div>
+    <div class="form-group"><label>Amount (Rp)</label><input type="number" id="ni-amount" placeholder="5000000"></div>
+    <div class="form-group"><label>Issue Date</label><input type="date" id="ni-date" value="${new Date().toISOString().split('T')[0]}"></div>
+    <div class="form-group"><label>Due Date</label><input type="date" id="ni-due"></div>
+    <div class="form-group"><label>Status</label><select id="ni-status"><option>Draft</option><option>Unpaid</option></select></div>
+  `, `<button class="btn btn-ghost" onclick="closePanel()">Cancel</button><button class="btn btn-primary" onclick="saveInvoice()">Save Invoice</button>`);
+}
+
+function saveInvoice() {
+  const client = document.getElementById('ni-client').value.trim();
+  const amount = parseFloat(document.getElementById('ni-amount').value);
+  const date = document.getElementById('ni-date').value;
+  const due = document.getElementById('ni-due').value;
+  const status = document.getElementById('ni-status').value;
+  if (!client || !amount || !date || !due) { showToast('Please fill all fields.','error'); return; }
+  const id = 'INV-' + String(store.invoices.length+1).padStart(3,'0');
+  store.invoices.push({id, client, amount, date, due, status});
+  closePanel(); showPage('accounting'); showToast('Invoice created successfully!');
+}
+
+function openNewExpense() {
+  openPanel('Add Expense', `
+    <div class="form-group"><label>Category</label><select id="ne-cat"><option>Office Supplies</option><option>Travel</option><option>Software</option><option>Marketing</option><option>Utilities</option><option>Other</option></select></div>
+    <div class="form-group"><label>Amount (Rp)</label><input type="number" id="ne-amount" placeholder="500000"></div>
+    <div class="form-group"><label>Date</label><input type="date" id="ne-date" value="${new Date().toISOString().split('T')[0]}"></div>
+    <div class="form-group"><label>Note</label><textarea id="ne-note" placeholder="Brief description…"></textarea></div>
+  `, `<button class="btn btn-ghost" onclick="closePanel()">Cancel</button><button class="btn btn-primary" onclick="saveExpense()">Save Expense</button>`);
+}
+
+function saveExpense() {
+  const cat = document.getElementById('ne-cat').value;
+  const amount = parseFloat(document.getElementById('ne-amount').value);
+  const date = document.getElementById('ne-date').value;
+  const note = document.getElementById('ne-note').value;
+  if (!amount || !date) { showToast('Please fill all fields.','error'); return; }
+  const id = 'EXP-' + String(store.expenses.length+1).padStart(3,'0');
+  store.expenses.push({id, category:cat, amount, date, note, status:'Pending'});
+  closePanel(); showPage('accounting'); switchTab('exp'); showToast('Expense added!');
+}
+
+// ══════════════════════════════════════════
+// INVENTORY
+// ══════════════════════════════════════════
+function inventory() {
+  return `
+  <div class="page-header">
+    <div><h1>Inventory</h1><p>Manage products and stock levels.</p></div>
+    <button class="btn btn-primary btn-sm" onclick="openNewProduct()">+ Add Product</button>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Products</div>
+      <div class="kpi-value">${store.products.length}</div>
+      <div class="kpi-change up">Across 3 categories</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Low Stock</div>
+      <div class="kpi-value" style="color:var(--orange)">${store.products.filter(p=>p.stock>0&&p.stock<=p.min).length}</div>
+      <div class="kpi-change down">Need restocking</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Out of Stock</div>
+      <div class="kpi-value" style="color:var(--red)">${store.products.filter(p=>p.stock===0).length}</div>
+      <div class="kpi-change down">Critical</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Value</div>
+      <div class="kpi-value">${fmtShort(store.products.reduce((a,b)=>a+b.price*b.stock,0))}</div>
+      <div class="kpi-change up">Estimated inventory</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Products
+      <input type="text" placeholder="Search products…" oninput="filterProducts(this.value)" style="padding:5px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;width:220px;outline:none">
+    </div>
+    <table class="data-table" id="product-table">
+      <thead><tr><th>SKU</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="product-tbody">
+        ${renderProductRows(store.products)}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function renderProductRows(products) {
+  return products.map(p => {
+    const pct = Math.min(100, (p.stock/Math.max(p.min*2,1))*100);
+    const status = p.stock===0 ? 'Out of Stock' : p.stock<=p.min ? 'Low Stock' : 'In Stock';
+    const badgeClass = p.stock===0?'badge-red':p.stock<=p.min?'badge-orange':'badge-green';
+    return `<tr>
+      <td style="font-weight:600;color:var(--accent);font-size:12px">${p.sku}</td>
+      <td style="font-weight:500">${p.name}</td>
+      <td><span class="badge badge-gray">${p.category}</span></td>
+      <td class="num">${fmt(p.price)}</td>
+      <td>
+        <div style="font-weight:600">${p.stock} units</div>
+        <div class="stock-bar-wrap"><div class="stock-bar" style="width:${pct}%;background:${p.stock===0?'var(--red)':p.stock<=p.min?'var(--orange)':'var(--green)'}"></div></div>
+      </td>
+      <td><span class="badge ${badgeClass}">${status}</span></td>
+      <td>
+        <button class="btn btn-ghost btn-sm" style="font-size:11px" onclick="openRestockPanel('${p.id}')">Restock</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function filterProducts(q) {
+  const filtered = store.products.filter(p =>
+    p.name.toLowerCase().includes(q.toLowerCase()) ||
+    p.sku.toLowerCase().includes(q.toLowerCase()) ||
+    p.category.toLowerCase().includes(q.toLowerCase())
+  );
+  document.getElementById('product-tbody').innerHTML = renderProductRows(filtered);
+}
+
+function openNewProduct() {
+  openPanel('Add Product', `
+    <div class="form-group"><label>Product Name</label><input type="text" id="np-name" placeholder="e.g. Laptop Dell XPS"></div>
+    <div class="form-group"><label>SKU</label><input type="text" id="np-sku" placeholder="LP-XPS-01"></div>
+    <div class="form-group"><label>Category</label><select id="np-cat"><option>Electronics</option><option>Accessories</option><option>Furniture</option><option>Other</option></select></div>
+    <div class="form-group"><label>Price (Rp)</label><input type="number" id="np-price" placeholder="1000000"></div>
+    <div class="form-group"><label>Initial Stock</label><input type="number" id="np-stock" placeholder="10"></div>
+    <div class="form-group"><label>Minimum Stock</label><input type="number" id="np-min" placeholder="5"></div>
+  `, `<button class="btn btn-ghost" onclick="closePanel()">Cancel</button><button class="btn btn-primary" onclick="saveProduct()">Add Product</button>`);
+}
+
+function saveProduct() {
+  const name = document.getElementById('np-name').value.trim();
+  const sku = document.getElementById('np-sku').value.trim();
+  const cat = document.getElementById('np-cat').value;
+  const price = parseFloat(document.getElementById('np-price').value);
+  const stock = parseInt(document.getElementById('np-stock').value) || 0;
+  const min = parseInt(document.getElementById('np-min').value) || 5;
+  if (!name || !sku || !price) { showToast('Please fill required fields.','error'); return; }
+  const id = 'PRD-' + String(store.products.length+1).padStart(3,'0');
+  store.products.push({id, name, sku, category:cat, price, stock, min});
+  closePanel(); showPage('inventory'); showToast('Product added!');
+}
+
+function openRestockPanel(id) {
+  const p = store.products.find(x=>x.id===id);
+  openPanel(`Restock: ${p.name}`, `
+    <div style="background:var(--bg);border-radius:8px;padding:14px;margin-bottom:20px">
+      <div style="font-size:12px;color:var(--muted)">Current Stock</div>
+      <div style="font-size:24px;font-weight:800;color:${p.stock===0?'var(--red)':'var(--text)'}">${p.stock} units</div>
+      <div style="font-size:12px;color:var(--muted)">Minimum: ${p.min} units</div>
+    </div>
+    <div class="form-group"><label>Add Quantity</label><input type="number" id="restock-qty" min="1" placeholder="e.g. 20" value="${Math.max(p.min*2-p.stock,10)}"></div>
+    <div class="form-group"><label>Note (optional)</label><input type="text" id="restock-note" placeholder="Purchase order #..."></div>
+  `, `<button class="btn btn-ghost" onclick="closePanel()">Cancel</button><button class="btn btn-success" onclick="doRestock('${id}')">Confirm Restock</button>`);
+}
+
+function doRestock(id) {
+  const qty = parseInt(document.getElementById('restock-qty').value) || 0;
+  if (qty <= 0) { showToast('Enter a valid quantity.','error'); return; }
+  const p = store.products.find(x=>x.id===id);
+  p.stock += qty;
+  closePanel(); showPage('inventory'); showToast(`${p.name} restocked (+${qty} units)!`);
+}
+
+// ══════════════════════════════════════════
+// HR
+// ══════════════════════════════════════════
+function hr() {
+  const totalPayroll = store.employees.reduce((a,b)=>a+b.salary,0);
+  return `
+  <div class="page-header">
+    <div><h1>HR & Payroll</h1><p>Manage employees, salaries, and departments.</p></div>
+    <button class="btn btn-primary btn-sm" onclick="openNewEmployee()">+ Add Employee</button>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Employees</div>
+      <div class="kpi-value">${store.employees.length}</div>
+      <div class="kpi-change up">+1 this month</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Active</div>
+      <div class="kpi-value" style="color:var(--green)">${store.employees.filter(e=>e.status==='Active').length}</div>
+      <div class="kpi-change up">Fully operational</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">On Leave</div>
+      <div class="kpi-value" style="color:var(--orange)">${store.employees.filter(e=>e.status==='On Leave').length}</div>
+      <div class="kpi-change down">1 employee</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Monthly Payroll</div>
+      <div class="kpi-value">${fmtShort(totalPayroll)}</div>
+      <div class="kpi-change up">Total cost</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Employees
+      <button class="btn btn-ghost btn-sm" onclick="showToast('Payroll report exported!')">↓ Payroll Report</button>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Employee</th><th>Role</th><th>Department</th><th>Monthly Salary</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        ${store.employees.map(e=>`
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="emp-avatar" style="width:32px;height:32px;font-size:13px;background:${e.color}">${e.name[0]}</div>
+              <span style="font-weight:600;font-size:13px">${e.name}</span>
+            </div>
+          </td>
+          <td style="color:var(--muted);font-size:13px">${e.role}</td>
+          <td><span class="badge badge-gray">${e.dept}</span></td>
+          <td class="num" style="color:var(--green);font-weight:600">${fmt(e.salary)}</td>
+          <td><span class="badge ${e.status==='Active'?'badge-green':'badge-orange'}">${e.status}</span></td>
+          <td>
+            <button class="btn btn-ghost btn-sm" style="font-size:11px" onclick="openEditEmployee('${e.id}')">Edit</button>
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function openNewEmployee() {
+  openPanel('Add Employee', `
+    <div class="form-group"><label>Full Name</label><input type="text" id="ne2-name" placeholder="Budi Santoso"></div>
+    <div class="form-group"><label>Role / Position</label><input type="text" id="ne2-role" placeholder="Software Engineer"></div>
+    <div class="form-group"><label>Department</label><select id="ne2-dept"><option>Technology</option><option>Finance</option><option>HR</option><option>Marketing</option><option>Sales</option><option>Management</option><option>Operations</option></select></div>
+    <div class="form-group"><label>Monthly Salary (Rp)</label><input type="number" id="ne2-salary" placeholder="10000000"></div>
+    <div class="form-group"><label>Status</label><select id="ne2-status"><option>Active</option><option>On Leave</option></select></div>
+  `, `<button class="btn btn-ghost" onclick="closePanel()">Cancel</button><button class="btn btn-primary" onclick="saveEmployee()">Add Employee</button>`);
+}
+
+function saveEmployee() {
+  const name = document.getElementById('ne2-name').value.trim();
+  const role = document.getElementById('ne2-role').value.trim();
+  const dept = document.getElementById('ne2-dept').value;
+  const salary = parseFloat(document.getElementById('ne2-salary').value);
+  const status = document.getElementById('ne2-status').value;
+  if (!name || !role || !salary) { showToast('Please fill required fields.','error'); return; }
+  const colors = ['#2563EB','#9333EA','#16A34A','#EA580C','#F43F5E','#0891B2'];
+  const id = 'EMP-' + String(store.employees.length+1).padStart(3,'0');
+  store.employees.push({id, name, role, dept, salary, status, color:colors[store.employees.length%colors.length]});
+  closePanel(); showPage('hr'); showToast('Employee added!');
+}
+
+function openEditEmployee(id) {
+  const e = store.employees.find(x=>x.id===id);
+  openPanel(`Edit: ${e.name}`, `
+    <div class="form-group"><label>Full Name</label><input type="text" id="ee-name" value="${e.name}"></div>
+    <div class="form-group"><label>Role</label><input type="text" id="ee-role" value="${e.role}"></div>
+    <div class="form-group"><label>Monthly Salary (Rp)</label><input type="number" id="ee-salary" value="${e.salary}"></div>
+    <div class="form-group"><label>Status</label><select id="ee-status"><option ${e.status==='Active'?'selected':''}>Active</option><option ${e.status==='On Leave'?'selected':''}>On Leave</option><option ${e.status==='Terminated'?'selected':''}>Terminated</option></select></div>
+  `, `<button class="btn btn-ghost" onclick="closePanel()">Cancel</button><button class="btn btn-primary" onclick="updateEmployee('${id}')">Save Changes</button>`);
+}
+
+function updateEmployee(id) {
+  const e = store.employees.find(x=>x.id===id);
+  e.name = document.getElementById('ee-name').value.trim() || e.name;
+  e.role = document.getElementById('ee-role').value.trim() || e.role;
+  e.salary = parseFloat(document.getElementById('ee-salary').value) || e.salary;
+  e.status = document.getElementById('ee-status').value;
+  closePanel(); showPage('hr'); showToast('Employee updated!');
+}
+
+// ══════════════════════════════════════════
+// PROJECTS
+// ══════════════════════════════════════════
+function projects() {
+  return `
+  <div class="page-header">
+    <div><h1>Projects</h1><p>Track ongoing work and deliverables.</p></div>
+    <button class="btn btn-primary btn-sm" onclick="openNewProject()">+ New Project</button>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Projects</div>
+      <div class="kpi-value">${store.projects.length}</div>
+      <div class="kpi-change up">All time</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Active</div>
+      <div class="kpi-value" style="color:var(--accent)">${store.projects.filter(p=>p.status==='Active').length}</div>
+      <div class="kpi-change up">In progress</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Completed</div>
+      <div class="kpi-value" style="color:var(--green)">${store.projects.filter(p=>p.status==='Completed').length}</div>
+      <div class="kpi-change up">On time</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Budget</div>
+      <div class="kpi-value">${fmtShort(store.projects.reduce((a,b)=>a+b.budget,0))}</div>
+      <div class="kpi-change up">All projects</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">All Projects</div>
+    <table class="data-table">
+      <thead><tr><th>Project</th><th>Client</th><th>Budget</th><th>Spent</th><th>Progress</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        ${store.projects.map(p=>`
+        <tr>
+          <td style="font-weight:600">${p.name}</td>
+          <td style="color:var(--muted);font-size:12px">${p.client}</td>
+          <td class="num">${fmtShort(p.budget)}</td>
+          <td class="num" style="color:${p.spent/p.budget>0.9?'var(--red)':'var(--text)'}">${fmtShort(p.spent)}</td>
+          <td style="min-width:120px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="flex:1;background:var(--bg);border-radius:4px;height:6px"><div style="height:6px;border-radius:4px;background:${p.progress===100?'var(--green)':p.status==='On Hold'?'var(--orange)':'var(--accent)'};width:${p.progress}%"></div></div>
+              <span style="font-size:11px;font-weight:600;width:28px">${p.progress}%</span>
+            </div>
+          </td>
+          <td style="font-size:12px">${p.due}</td>
+          <td><span class="badge ${p.status==='Active'?'badge-blue':p.status==='Completed'?'badge-green':p.status==='On Hold'?'badge-orange':'badge-gray'}">${p.status}</span></td>
+          <td><button class="btn btn-ghost btn-sm" style="font-size:11px" onclick="openEditProject('${p.id}')">Update</button></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function openNewProject() {
+  openPanel('New Project', `
+    <div class="form-group"><label>Project Name</label><input type="text" id="np2-name" placeholder="Website Redesign"></div>
+    <div class="form-group"><label>Client</label><input type="text" id="np2-client" placeholder="PT Example Corp"></div>
+    <div class="form-group"><label>Budget (Rp)</label><input type="number" id="np2-budget" placeholder="20000000"></div>
+    <div class="form-group"><label>Due Date</label><input type="date" id="np2-due"></div>
+    <div class="form-group"><label>Status</label><select id="np2-status"><option>Active</option><option>On Hold</option></select></div>
+  `, `<button class="btn btn-ghost" onclick="closePanel()">Cancel</button><button class="btn btn-primary" onclick="saveProject()">Create Project</button>`);
+}
+
+function saveProject() {
+  const name = document.getElementById('np2-name').value.trim();
+  const client = document.getElementById('np2-client').value.trim();
+  const budget = parseFloat(document.getElementById('np2-budget').value);
+  const due = document.getElementById('np2-due').value;
+  const status = document.getElementById('np2-status').value;
+  if (!name || !client || !budget || !due) { showToast('Please fill all fields.','error'); return; }
+  const id = 'PRJ-' + String(store.projects.length+1).padStart(3,'0');
+  store.projects.push({id, name, client, budget, spent:0, progress:0, status, due});
+  closePanel(); showPage('projects'); showToast('Project created!');
+}
+
+function openEditProject(id) {
+  const p = store.projects.find(x=>x.id===id);
+  openPanel(`Update: ${p.name}`, `
+    <div class="form-group"><label>Progress (%)</label><input type="range" id="ep-prog" min="0" max="100" value="${p.progress}" oninput="document.getElementById('ep-prog-val').textContent=this.value+'%'"><span id="ep-prog-val" style="font-weight:700;color:var(--accent)">${p.progress}%</span></div>
+    <div class="form-group"><label>Amount Spent (Rp)</label><input type="number" id="ep-spent" value="${p.spent}"></div>
+    <div class="form-group"><label>Status</label><select id="ep-status"><option ${p.status==='Active'?'selected':''}>Active</option><option ${p.status==='Completed'?'selected':''}>Completed</option><option ${p.status==='On Hold'?'selected':''}>On Hold</option></select></div>
+  `, `<button class="btn btn-ghost" onclick="closePanel()">Cancel</button><button class="btn btn-primary" onclick="updateProject('${id}')">Save</button>`);
+}
+
+function updateProject(id) {
+  const p = store.projects.find(x=>x.id===id);
+  p.progress = parseInt(document.getElementById('ep-prog').value);
+  p.spent = parseFloat(document.getElementById('ep-spent').value) || p.spent;
+  p.status = document.getElementById('ep-status').value;
+  closePanel(); showPage('projects'); showToast('Project updated!');
+}
+
+// ══════════════════════════════════════════
+// CRM
+// ══════════════════════════════════════════
+function crm() {
+  return `
+  <div class="page-header">
+    <div><h1>CRM</h1><p>Track customers and leads.</p></div>
+    <button class="btn btn-primary btn-sm" onclick="openNewCustomer()">+ Add Contact</button>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Contacts</div>
+      <div class="kpi-value">${store.customers.length}</div>
+      <div class="kpi-change up">In database</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Active Customers</div>
+      <div class="kpi-value" style="color:var(--green)">${store.customers.filter(c=>c.stage==='Customer').length}</div>
+      <div class="kpi-change up">Paying clients</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Active Leads</div>
+      <div class="kpi-value" style="color:var(--orange)">${store.customers.filter(c=>c.stage.includes('Lead')||c.stage==='Proposal').length}</div>
+      <div class="kpi-change up">In pipeline</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Pipeline Value</div>
+      <div class="kpi-value">${fmtShort(store.customers.reduce((a,b)=>a+b.value,0))}</div>
+      <div class="kpi-change up">Total opportunity</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Contacts & Leads</div>
+    <table class="data-table">
+      <thead><tr><th>Company</th><th>Contact</th><th>Email</th><th>Value</th><th>Stage</th><th>Last Activity</th><th>Action</th></tr></thead>
+      <tbody>
+        ${store.customers.map(c=>`
+        <tr>
+          <td style="font-weight:600">${c.name}</td>
+          <td style="font-size:13px">${c.contact}</td>
+          <td style="color:var(--muted);font-size:12px">${c.email}</td>
+          <td class="num" style="font-weight:600;color:var(--green)">${c.value>0?fmtShort(c.value):'-'}</td>
+          <td><span class="badge ${c.stage==='Customer'?'badge-green':c.stage==='New Lead'?'badge-gray':c.stage==='Proposal'?'badge-blue':'badge-orange'}">${c.stage}</span></td>
+          <td style="font-size:12px;color:var(--muted)">${c.last}</td>
+          <td><button class="btn btn-ghost btn-sm" style="font-size:11px" onclick="openEditCustomer('${c.id}')">View</button></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function openNewCustomer() {
+  openPanel('Add Contact', `
+    <div class="form-group"><label>Company Name</label><input type="text" id="nc-name" placeholder="PT Example Corp"></div>
+    <div class="form-group"><label>Contact Person</label><input type="text" id="nc-contact" placeholder="Budi Santoso"></div>
+    <div class="form-group"><label>Email</label><input type="email" id="nc-email" placeholder="budi@example.co.id"></div>
+    <div class="form-group"><label>Deal Value (Rp)</label><input type="number" id="nc-value" placeholder="0"></div>
+    <div class="form-group"><label>Stage</label><select id="nc-stage"><option>New Lead</option><option>Active Lead</option><option>Proposal</option><option>Customer</option></select></div>
+  `, `<button class="btn btn-ghost" onclick="closePanel()">Cancel</button><button class="btn btn-primary" onclick="saveCustomer()">Save Contact</button>`);
+}
+
+function saveCustomer() {
+  const name = document.getElementById('nc-name').value.trim();
+  const contact = document.getElementById('nc-contact').value.trim();
+  const email = document.getElementById('nc-email').value.trim();
+  const value = parseFloat(document.getElementById('nc-value').value) || 0;
+  const stage = document.getElementById('nc-stage').value;
+  if (!name || !contact || !email) { showToast('Please fill required fields.','error'); return; }
+  const id = 'CRM-' + String(store.customers.length+1).padStart(3,'0');
+  store.customers.push({id, name, contact, email, value, stage, last: new Date().toISOString().split('T')[0]});
+  closePanel(); showPage('crm'); showToast('Contact added!');
+}
+
+function openEditCustomer(id) {
+  const c = store.customers.find(x=>x.id===id);
+  openPanel(c.name, `
+    <div style="background:var(--bg);border-radius:8px;padding:16px;margin-bottom:20px">
+      <div style="font-weight:700;font-size:16px;margin-bottom:4px">${c.name}</div>
+      <div style="font-size:13px;color:var(--muted)">${c.contact} · ${c.email}</div>
+      <div style="margin-top:8px"><span class="badge ${c.stage==='Customer'?'badge-green':'badge-orange'}">${c.stage}</span></div>
+    </div>
+    <div class="form-group"><label>Update Stage</label><select id="ec-stage"><option ${c.stage==='New Lead'?'selected':''}>New Lead</option><option ${c.stage==='Active Lead'?'selected':''}>Active Lead</option><option ${c.stage==='Proposal'?'selected':''}>Proposal</option><option ${c.stage==='Customer'?'selected':''}>Customer</option></select></div>
+    <div class="form-group"><label>Deal Value (Rp)</label><input type="number" id="ec-value" value="${c.value}"></div>
+    <div class="form-group"><label>Notes</label><textarea id="ec-notes" placeholder="Add a note about this contact…"></textarea></div>
+  `, `<button class="btn btn-ghost" onclick="closePanel()">Cancel</button><button class="btn btn-primary" onclick="updateCustomer('${id}')">Save</button>`);
+}
+
+function updateCustomer(id) {
+  const c = store.customers.find(x=>x.id===id);
+  c.stage = document.getElementById('ec-stage').value;
+  c.value = parseFloat(document.getElementById('ec-value').value) || c.value;
+  c.last = new Date().toISOString().split('T')[0];
+  closePanel(); showPage('crm'); showToast('Contact updated!');
+}
+
+// ══════════════════════════════════════════
+// SETTINGS
+// ══════════════════════════════════════════
+function settings() {
+  return `
+  <div class="page-header">
+    <div><h1>Settings</h1><p>Configure your Fadhil ERP workspace.</p></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Profile</div>
+      <div class="form-group"><label>Full Name</label><input type="text" id="s-name" value="${store.user.name}"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="s-email" value="${store.user.email}"></div>
+      <div class="form-group"><label>Company</label><input type="text" id="s-company" value="${store.user.company||''}"></div>
+      <button class="btn btn-primary btn-sm" onclick="saveSettings()">Save Changes</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Change Password</div>
+      <div class="form-group"><label>Current Password</label><input type="password" id="s-oldpass" placeholder="••••••••"></div>
+      <div class="form-group"><label>New Password</label><input type="password" id="s-newpass" placeholder="Min. 8 characters"></div>
+      <div class="form-group"><label>Confirm New Password</label><input type="password" id="s-confpass" placeholder="••••••••"></div>
+      <button class="btn btn-primary btn-sm" onclick="changePassword()">Update Password</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Company Settings</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="form-group"><label>Currency</label><select><option>IDR (Rp)</option><option>USD ($)</option><option>EUR (€)</option></select></div>
+      <div class="form-group"><label>Fiscal Year Start</label><select><option>January</option><option>April</option><option>July</option></select></div>
+      <div class="form-group"><label>Time Zone</label><select><option>Asia/Jakarta (WIB)</option><option>Asia/Makassar (WITA)</option><option>Asia/Jayapura (WIT)</option></select></div>
+      <div class="form-group"><label>Language</label><select><option>English</option><option>Bahasa Indonesia</option></select></div>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="showToast('Company settings saved!')">Save</button>
+  </div>
+
+  <div class="card" style="border-color:var(--red-light)">
+    <div class="card-title" style="color:var(--red)">Danger Zone</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px">These actions are irreversible. Please be certain.</p>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-danger btn-sm" onclick="showToast('All data cleared (demo only).','error')">Clear All Data</button>
+      <button class="btn btn-ghost btn-sm" style="color:var(--red);border-color:var(--red)" onclick="logout()">Delete Account & Sign Out</button>
+    </div>
+  </div>`;
+}
+
+function saveSettings() {
+  const name = document.getElementById('s-name').value.trim();
+  const email = document.getElementById('s-email').value.trim();
+  const company = document.getElementById('s-company').value.trim();
+  if (name) store.user.name = name;
+  if (email) store.user.email = email;
+  if (company) store.user.company = company;
+  document.getElementById('user-display').textContent = store.user.name.split(' ')[0];
+  document.getElementById('user-avatar').textContent = store.user.name[0].toUpperCase();
+  showToast('Profile saved!');
+}
+
+function changePassword() {
+  const old = document.getElementById('s-oldpass').value;
+  const nw = document.getElementById('s-newpass').value;
+  const cf = document.getElementById('s-confpass').value;
+  if (old !== store.user.password) { showToast('Current password is incorrect.','error'); return; }
+  if (nw.length < 8) { showToast('New password too short.','error'); return; }
+  if (nw !== cf) { showToast('Passwords do not match.','error'); return; }
+  store.user.password = nw;
+  showToast('Password updated successfully!');
+}
+
+function globalSearch(q) {
+  if (!q || q.length < 2) return;
+  // Basic global search hint
+}
+
+window.onload = () => {
+  document.getElementById('landing').style.display = 'flex';
+};
+</script>
+</body>
+</html>
